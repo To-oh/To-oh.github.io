@@ -241,7 +241,10 @@
             position: relative; z-index: 100; opacity: 1;
         }
         /* 카드가 들어가는 본문(chapter) 슬라이드는 제목을 줄여 카드 공간을 확보 */
-        .slide.chapter h1.main-title, .slide.chapter-part h1.main-title { font-size: 3rem; margin-bottom: 1.25rem; }
+        .slide.chapter h1.main-title, .slide.chapter-part h1.main-title { font-size: 3.8rem; margin-bottom: 1.25rem; white-space: nowrap; }
+        .ch-no { transition: opacity .5s ease; position: absolute; left: 0; bottom: 100%; margin-bottom: .1rem; font-size: 1.05rem; font-weight: 700;
+                 letter-spacing: .3rem; line-height: 1; color: #2ed573; white-space: nowrap; }   /* 번호는 제목 위 라벨: 제목 글자 위치를 밀지 않음 */
+        .slide.chapter h1.main-title .dot, .slide.chapter-part h1.main-title .dot { display: none; }
         .em-kicker { font-size: 1.15rem; font-weight: 700; letter-spacing: .25rem; text-transform: uppercase; color: rgba(255,255,255,0.55); }
 
         /* 제목 끝의 점: 숨쉬듯 깜빡임 (원본엔 keyframes 정의가 빠져 있어 새로 추가) */
@@ -415,7 +418,7 @@
         .toc-card:hover .toc-num { color: rgba(46,213,115,0.2); transform: scale(1.05); }
         .toc-info { flex: 1; }
         .toc-step { font-size: calc(1rem * var(--k, 1)); color: #2ed573; font-weight: 700; letter-spacing: 2px; margin-bottom: .5rem; }
-        .target-anchor { font-size: calc(1.5rem * var(--k, 1)); color: #fff; margin-bottom: calc(.625rem * var(--k, 1)); font-weight: 900; display: block; line-height: 1.3; }
+        .target-anchor { font-size: calc(3.8rem * var(--k, 1)); color: #fff; margin-bottom: calc(.625rem * var(--k, 1)); font-weight: 900; display: block; line-height: 1.2; }
         .toc-info p { font-size: calc(1.3rem * var(--k, 1)); color: rgba(255,255,255,0.5); line-height: 1.5; }
         .toc-arrow { font-size: calc(1.8rem * var(--k, 1)); color: rgba(255,255,255,0.1); transition: all .3s ease; }
         .toc-card:hover .toc-arrow { color: #2ed573; transform: translateX(.5rem); }
@@ -689,7 +692,7 @@
         /* 🎨 DESIGN [scale] 흰색 저점도 선(저울 몸체) + 접시 위 동전(SIDES 색). 보 전체가 기울고, 접시는 반대로 회전해 항상 수평을 유지.
          *   기울기/동전 낙하는 모두 같은 이징(오버슈트가 있는 탄성 곡선)이라 "툭 떨어지고 출렁이는" 느낌. */
         .em-stage[data-kind="scale"] { flex: 2; }
-        .slide.chapter-part .em-stage[data-kind="scale"] { flex: none; width: 54rem; }   /* 챕터 제목(2줄)이 붙은 저울은 조금 작게 */
+        .slide.chapter-part .em-stage[data-kind="scale"] { flex: none; width: 60rem; }   /* 챕터 제목(2줄)이 붙은 저울은 조금 작게 */
         .sc-svg { display: block; width: 100%; height: auto; overflow: visible; }
         .sc-beam, .sc-wrap { transition: transform 1.5s cubic-bezier(0.34,1.35,0.64,1); }
         .sc-coin { transition: transform .8s cubic-bezier(0.34,1.56,0.64,1), opacity .3s ease; }
@@ -784,6 +787,37 @@
         .toc-card.done .toc-info p { color: rgba(255,255,255,0.3); }
         #toc-fab:hover { opacity: 1; color: #fff; border-color: #2ed573; }
 
+
+        /* ============================================================
+         *  12-b. 모바일(800px 이하) 보강: 챕터 레이아웃 / 목차 카드 / 저울 / 푸터
+         *  (위의 챕터·목차 데스크톱 규칙보다 뒤에 있어야 덮어쓸 수 있어서 맨 끝에 둠)
+         * ============================================================ */
+        @media (max-width: 800px) {
+            .slide.chapter h1.main-title, .slide.chapter-part h1.main-title { white-space: normal !important; font-size: 2.4rem !important; line-height: 1.2; }
+            .target-anchor { font-size: 1.9rem !important; }
+            .toc-card { gap: 1rem; padding: 1rem 1.25rem; }
+            .toc-num { font-size: 2.2rem; }
+            .toc-info p { font-size: 1rem; }
+            .unified-grid.ch-hero { flex-direction: column; gap: 1.25rem; }
+            .ch-hero-main { padding: 1.5rem 1rem; }
+            .ch-big { font-size: 6rem; letter-spacing: -2px; }
+            .ch-biglabel { font-size: 1rem; letter-spacing: .2rem; }
+            .ch-row { flex-direction: column; align-items: flex-start; gap: .6rem; padding: 1rem 1.2rem; }
+            .ch-row h3 { font-size: 1.3rem; } .ch-row p { font-size: 1rem; }
+            .ch-row-num .to { font-size: 3.2rem; } .ch-row-num .from, .ch-row-num .arr { font-size: 1.4rem; }
+            .unified-grid.ch-versus { grid-template-columns: 1fr; gap: 1.25rem; }
+            .ch-vs { position: static; transform: none; justify-self: center; width: 3.2rem; height: 3.2rem; margin: -.4rem 0; font-size: 1rem; }
+            .ch-panel { padding: 1.2rem 1.25rem; }
+            .ch-pbig { font-size: 3.2rem; } .ch-plabel { font-size: .9rem; }
+            .ch-panel li { font-size: 1.05rem; } .ch-strip { font-size: 1.05rem; padding: .9rem 1rem; }
+            .unified-grid.ch-flow { flex-direction: column; align-items: center; gap: 1.5rem; }
+            .ch-link { display: none; }
+            .ch-circle { width: 7rem; height: 7rem; font-size: 3.6rem; }
+            .ch-node h3 { font-size: 1.4rem; } .ch-node p { font-size: 1rem; }
+            .slide.chapter-part .em-stage[data-kind="scale"] { width: 100% !important; }
+            .slide-footer { position: fixed; left: 0; right: 0; bottom: 0; padding: .7rem 1.25rem; background: #050505; z-index: 50; }
+            #toc-fab { left: auto; right: 1.25rem; bottom: 3.4rem; transform: none; }
+        }
     </style>
 </head>
 <body>
@@ -893,11 +927,11 @@ const SLIDES = [
       category: 'Overview',
       title: 'Table of\nContents',
       desc: 'From the NTA announcement to what ordinary passengers think.',
-      statLabels: ['Key Chapters', 'Sides'],
+      statLabels: ['Topics', 'Viewpoints'],
       jumpLabel: 'Go to Conclusion',
       footer: 'Table of Contents' },
 
-    { type: 'chapter', key: 'chapter1', tag: 'TOPIC 1', icon: '📰', presenter: 'Presenter 1', build: true, layout: 'hero',
+    { type: 'chapter', key: 'chapter1', tag: 'ARTICLE', icon: '📰', presenter: 'Presenter 1', build: true, layout: 'hero',
       title: 'The\nAnnouncement',
       tocDesc: 'What the NTA decided, when it starts and by how much.',
       footer: 'Article summary: RTÉ, 3 September 2026',
@@ -919,12 +953,12 @@ const SLIDES = [
       coinSymbol: '€',
       caption: 'Dublin 90-minute Leap fare today.',
       steps: [
-        { big: '+15%', caption: 'From January 2027: 30 cent more on every ride. Coins are exaggerated to show the feeling.' }
+        { big: '+15%', caption: 'From January 2027: 30 cent more on every ride.' }
       ],
       footer: 'Emphasis: Scale',
       notes: 'Pause on the empty right pan before you click.\nThe coin pile is exaggerated on purpose (NOT TO SCALE). Say the real numbers out loud: EUR 2.00 to EUR 2.30.\nIf someone takes a bus twice a day, five days a week, that is about EUR 3 more per week (hypothetical).' },
 
-    { type: 'chapter', key: 'chapter2', tag: 'TOPIC 2', icon: '🗣️', presenter: 'Presenter 2', fade: true, build: true, layout: 'versus', nextTo: 'toc',
+    { type: 'chapter', key: 'chapter2', tag: 'DEBATE', icon: '🗣️', presenter: 'Presenter 2', fade: true, build: true, layout: 'versus', nextTo: 'toc',
       title: 'The\nDebate',
       tocDesc: 'Why the NTA says it is needed and why critics disagree.',
       footer: 'Background research',
@@ -935,7 +969,7 @@ const SLIDES = [
       strip: 'We test the fuel-duty claim in our survey.',
       notes: 'Presenter 2: two sides of the argument. Attribute every claim (NTA / SIPTU / Dublin Commuter Coalition / Taoiseach).\nThe 8% figure is the NTA\'s own claim (as reported by Dublin People).\nHand over: "We wanted to hear from real passengers."' },
 
-    { type: 'chapter', key: 'chapter3', tag: 'TOPIC 3', icon: '📝', presenter: 'Presenter 3', fade: true, build: true, layout: 'flow',
+    { type: 'chapter', key: 'chapter3', tag: 'SURVEY', icon: '📝', presenter: 'Presenter 3', fade: true, build: true, layout: 'flow',
       title: 'Our\nSurvey',
       tocDesc: 'We asked 9 people five short questions.',
       footer: 'Method',
@@ -978,11 +1012,12 @@ const SLIDES = [
     { type: 'conclusion', tag: 'CONCLUSION', icon: '✨', presenter: 'Presenter 5',
       title: 'Small Rise,\nBig Debate',
       bullets: [
-        { head: 'The Facts',  text: 'Adult fares rise 15% on average from January 2027, the first broad rise since 2018.' },
-        { head: 'The Debate', text: 'The NTA points to inflation while critics point to the cost of living and fuel duty.' },
-        { head: 'Our Voices', text: 'Nine interviews: burden 4.2 / 5, average maximum fare €2.23, and 6 of 9 would move away from public transport.' }
+        { head: 'The Facts',  text: 'Adult fares +15% on average from January 2027, the first broad rise since 2018.' },
+        { head: 'The Debate', text: 'NTA: costs and inflation justify it. Critics: cost of living and the fuel duty cut.' },
+        { head: 'Our Voices', text: 'Nine interviews: burden 4.2 / 5; average maximum fare €2.23, below €2.30.' },
+        { head: 'The Signal', text: '6 of 9 would move away from public transport.' }
       ],
-      desc: 'Thirty cent is small on one ride. Added up over a year, it raises a bigger question: who should pay for public transport?',
+      desc: 'Thirty cent is small on one ride, but not on a daily commute. The real question: who pays, and who stays?',
       quote: 'A few cents per ride,\na big question about\nwho pays.',
       bg: '',
       footer: 'Closing' },
@@ -1142,7 +1177,7 @@ const BUILDERS = {
                     <div class="toc-num">${pad2(k + 1)}</div>
                     <div class="toc-info">
                         <div class="toc-step">CHAPTER ${pad2(k + 1)} — ${esc(c.tag)}</div>
-                        <span class="target-anchor">${pad2(k + 1)}. ${txt(c.title)}</span>
+                        <span class="target-anchor">${txt(c.title).replace(/<br>/g, ' ')}</span>
                         <p>${txt(c.tocDesc)}</p>
                     </div>
                     <div class="toc-arrow">→</div>
@@ -1154,7 +1189,7 @@ const BUILDERS = {
     chapter: (s, i) => {
         // 챕터 번호: 챕터 슬라이드 중 몇 번째인지 (제목 앞 "01." 자동)
         const k = SLIDES.slice(0, i).filter(c => c.type === 'chapter').length + 1;
-        const head = `<h1 class="main-title">${pad2(k)}. ${txt(s.title)}<span class="dot">.</span></h1>`;
+        const head = `<h1 class="main-title"><span class="ch-no">CHAPTER ${pad2(k)}</span><span class="ch-name">${txt(s.title).replace(/<br>/g, ' ')}</span><span class="dot">.</span></h1>`;
         const sc = c => `--side-color:${(SIDES[c] && SIDES[c].color) || '#2ed573'}`;
         const layout = s.layout || 'cards';
         if (layout === 'hero') {
@@ -1390,7 +1425,7 @@ const BUILDERS = {
                 </g>
             </g>`;
         const ci = s.chapterOf ? SLIDES.findIndex(c => c.type === 'chapter' && c.key === s.chapterOf) : -1;
-        const head = ci >= 0 ? `${pad2(SLIDES.slice(0, ci).filter(c => c.type === 'chapter').length + 1)}. ${txt(SLIDES[ci].title)}` : txt(s.title);
+        const head = ci >= 0 ? `<span class="ch-no">CHAPTER ${pad2(SLIDES.slice(0, ci).filter(c => c.type === 'chapter').length + 1)}</span><span class="ch-name">${txt(SLIDES[ci].title).replace(/<br>/g, ' ')}</span>` : txt(s.title);
         return `<div class="content-container column">
             <h1 class="main-title">${head}<span class="dot">.</span></h1>
             <div class="em-body${ci >= 0 ? ' ch-fade' : ''}">
@@ -1816,8 +1851,8 @@ function makeFlyer(html, rect, cs) {
     f.className = 'flying-title';
     f.innerHTML = html;
     Object.assign(f.style, {
-        position: 'fixed', left: rect.left + 'px', top: rect.top + 'px', width: rect.width + 'px', whiteSpace: 'normal',
-        lineHeight: cs.lineHeight, fontSize: cs.fontSize, fontWeight: cs.fontWeight, letterSpacing: cs.letterSpacing, color: cs.color
+        position: 'fixed', left: rect.left + 'px', top: rect.top + 'px', width: (rect.width + 4) + 'px', whiteSpace: 'nowrap',
+        lineHeight: rect.height + 'px', fontSize: cs.fontSize, fontWeight: cs.fontWeight, letterSpacing: cs.letterSpacing, color: cs.color
     });
     document.body.appendChild(f);
     return f;
@@ -1828,7 +1863,7 @@ function flyTo(f, rect, cs) {
         f.style.transition = 'all .6s cubic-bezier(0.25, 1, 0.5, 1)';
         Object.assign(f.style, {
             left: rect.left + 'px', top: rect.top + 'px', width: rect.width + 'px',
-            lineHeight: cs.lineHeight, fontSize: cs.fontSize, fontWeight: cs.fontWeight, letterSpacing: cs.letterSpacing
+            lineHeight: rect.height + 'px', fontSize: cs.fontSize, fontWeight: cs.fontWeight, letterSpacing: cs.letterSpacing
         });
     });
 }
@@ -1844,6 +1879,8 @@ function animateTOCToSlide(cardEl, targetIndex) {
     setTimeout(() => { flipBusy = false; }, 1500);          // 전체 애니메이션(약 1.4초)이 끝나면 해제
     const targetSlide = slides[targetIndex];
     const targetTitle = targetSlide.querySelector('.main-title');
+    const targetName = targetTitle.querySelector('.ch-name') || targetTitle;   // 번호(.ch-no)는 따로 페이드, 제목 글자만 이동
+    const targetNo = targetTitle.querySelector('.ch-no');
     const targetGrid = targetSlide.querySelector('.unified-grid');
     const anchor = cardEl.querySelector('.target-anchor');
     const arrowRect = cardEl.querySelector('.toc-arrow').getBoundingClientRect();
@@ -1853,23 +1890,27 @@ function animateTOCToSlide(cardEl, targetIndex) {
     // 숨겨진 상태의 도착 슬라이드를 잠깐 레이아웃시켜 제목의 도착 위치/스타일을 측정
     targetSlide.style.visibility = 'hidden';
     targetSlide.style.display = 'flex';
-    const targetRect = targetTitle.getBoundingClientRect();
-    const targetCS = getComputedStyle(targetTitle);
+    const targetRect = targetName.getBoundingClientRect();
+    const targetCS = getComputedStyle(targetName);
     targetSlide.style.display = '';
     targetSlide.style.visibility = '';
 
     tocParts().forEach(el => { if (el) { el.style.transition = 'opacity .2s ease'; el.style.opacity = '0'; } });
     if (targetGrid) { targetGrid.style.transition = 'none'; targetGrid.style.opacity = '0'; }
     targetTitle.style.opacity = '0';
+    if (targetNo) { targetNo.style.transition = 'none'; targetNo.style.opacity = '0'; }
 
     setTimeout(() => {
         animateArrowTrace(arrowRect.left + arrowRect.width / 2, arrowRect.top + arrowRect.height / 2, targetRect.left, targetRect.bottom, false);
-        const flyer = makeFlyer(targetTitle.innerHTML, originRect, originCS);
+        const flyer = makeFlyer(targetName.innerHTML, originRect, originCS);
         flyTo(flyer, targetRect, targetCS);
         setTimeout(() => {
             showSlide(targetIndex);
             if (targetGrid) { targetGrid.style.transition = 'opacity .6s ease'; targetGrid.style.opacity = '1'; }
-            setTimeout(() => { targetTitle.style.opacity = '1'; flyer.remove(); }, 600);
+            setTimeout(() => {
+                targetTitle.style.opacity = '1'; flyer.remove();
+                if (targetNo) { void targetNo.offsetWidth; targetNo.style.transition = 'opacity .6s ease'; targetNo.style.opacity = '1'; }   // 번호만 페이드 인
+            }, 600);
         }, 600);
     }, 200);
 }
@@ -1885,8 +1926,10 @@ function animateSlideToTOC(slideEl) {
     if (!tocCard) { flipBusy = false; showSlide(TOC_INDEX); return; }
     const anchor = tocCard.querySelector('.target-anchor');
     const arrowRect = tocCard.querySelector('.toc-arrow').getBoundingClientRect();
-    const originRect = title.getBoundingClientRect();
-    const originCS = getComputedStyle(title);
+    const nameEl = title.querySelector('.ch-name') || title;
+    const noEl = title.querySelector('.ch-no');
+    const originRect = nameEl.getBoundingClientRect();
+    const originCS = getComputedStyle(nameEl);
     const targetRect = anchor.getBoundingClientRect();
     const targetCS = getComputedStyle(anchor);
 
@@ -1895,7 +1938,12 @@ function animateSlideToTOC(slideEl) {
     if (grid) grid.style.opacity = '0';
 
     animateArrowTrace(originRect.left, originRect.bottom, arrowRect.left + arrowRect.width / 2, arrowRect.top + arrowRect.height / 2, false);
-    const flyer = makeFlyer(title.innerHTML, originRect, originCS);
+    const flyer = makeFlyer(nameEl.innerHTML, originRect, originCS);
+    if (noEl) {   // 번호는 제자리에서 페이드 아웃
+        const nf = makeFlyer(noEl.innerHTML, noEl.getBoundingClientRect(), getComputedStyle(noEl));
+        requestAnimationFrame(() => { nf.style.transition = 'opacity .35s ease'; nf.style.opacity = '0'; });
+        setTimeout(() => nf.remove(), 450);
+    }
     showSlide(TOC_INDEX);
     flyTo(flyer, targetRect, targetCS);
 
