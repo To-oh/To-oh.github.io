@@ -937,18 +937,18 @@ const SLIDES = [
 
     { type: 'chapter', key: 'chapter3', tag: 'TOPIC 3', icon: '📝', presenter: 'Presenter 3', fade: true, build: true, layout: 'flow',
       title: 'Our\nSurvey',
-      tocDesc: 'We asked 10 people five short questions.',
+      tocDesc: 'We asked 9 people five short questions.',
       footer: 'Method',
       flow: [
-        { side: 'sideA', big: '10', label: 'People', title: 'Who we asked', desc: 'Two interviews per team member (five of us), kept anonymous.' },
+        { side: 'sideA', big: '9', label: 'People', title: 'Who we asked', desc: 'Five team members interviewed students and passengers. Answers are anonymous.' },
         { side: 'sideB', big: '5', label: 'Questions', title: 'What we asked', desc: 'About three minutes each, mostly multiple choice.' },
         { side: 'sideA', big: '3', label: 'Issues', title: 'What we wanted to know', desc: 'How heavy the rise feels, whether people accept the reasoning, and how they will travel.' }
       ],
-      notes: 'Presenter 3: explain the method quickly. Small sample, so treat it as voices, not statistics: say "6 of 10", not "60%".' },
+      notes: 'Presenter 3: explain the method quickly. Small sample, so treat it as voices, not statistics: say "6 of 9", not "67%".' },
 
     { type: 'questionnaire', tag: 'METHOD', icon: '📝', presenter: 'Presenter 3', fade: true, build: true,
       title: 'Our Questionnaire',
-      desc: 'Short interviews, 10 people, about 3 minutes each.',
+      desc: 'Short interviews, 9 people, about 3 minutes each.',
       questions: [
         { q: 'How many times a week do you use public transport?', purpose: 'How much is this person affected?', type: 'Number' },
         { q: 'How much of a burden is the rise from €2 to €2.30?', purpose: 'How heavy it feels', type: 'Scale 1-5' },
@@ -961,24 +961,26 @@ const SLIDES = [
     { type: 'findings', tag: 'FINDINGS', icon: '📈', presenter: 'Presenter 4', fade: true, build: true, buildAnim: 'fade',
       title: 'What People Told Us',
       results: [
-        { no: 4, q: 'Most we would pay for a €2.00 trip (average, €)', type: 'bar', labels: ['Today', 'Average maximum', 'From Jan 2027'], data: [2.00, 0, 2.30], min: 0, max: 3,
-          colors: ['sideA', '#8a8a99', 'sideB'], takeaway: 'PLACEHOLDER: add the average maximum (Q4) after the 10 interviews.' },
-        { no: 3, q: 'Average agreement, 1 to 5 (Q3)', type: 'bar', labels: ['Costs justify it', 'Not for fuel duty'], data: [0, 0], max: 5,
-          colors: ['sideB', 'sideA'], takeaway: 'PLACEHOLDER: which argument scores higher? Also add burden (Q2) and most likely transport (Q5).' }
+        { no: 4, q: 'Most we would pay for a €2.00 trip (average, €)', type: 'bar', labels: ['Today', 'Our average', 'From Jan 2027'], data: [2.00, 2.23, 2.30], min: 0, max: 3,
+          colors: ['sideA', '#8a8a99', 'sideB'], takeaway: 'Only 3 of 9 accept €2.30 or more.' },
+        { no: 3, q: 'Average agreement, 1 to 5', type: 'bar', labels: ['Costs justify it', 'Not for fuel duty'], data: [2.3, 3.7], max: 5,
+          colors: ['sideB', 'sideA'], takeaway: 'More people reject paying for the fuel duty cut.' },
+        { no: 5, q: 'Transport if fares rise (people)', type: 'bar', labels: ['Same', 'Walk/cycle', 'Car', 'Other'], data: [3, 3, 2, 1], min: 0, max: 4,
+          colors: ['sideA', 'sideB', 'sideB', '#8a8a99'], takeaway: '6 of 9 would move away from public transport.' }
       ],
       quotes: [
-        { text: '[Add a short answer from an interviewee]', who: 'R1' },
-        { text: '[Add a different view from another interviewee]', who: 'R5' }
+        { text: 'Living is financially hard enough for students as it is. Higher transport costs is the last thing we need.', who: 'R2' },
+        { text: 'I know the fare increase is necessary, but I don\'t want to pay for fuel duty because I don\'t have a vehicle.', who: 'R7' }
       ],
-      footer: 'Interview Results (placeholder data)',
-      notes: 'Presenter 4: replace placeholder data with real counts. Say which result surprised the team.' },
+      footer: 'Interview Results (9 interviews)',
+      notes: 'Presenter 4: n = 9, so say counts, not percentages.\nQ4: average maximum EUR 2.23 vs new fare EUR 2.30; 6 of 9 would pay less than 2.30, and 4 of those 6 said they would travel less.\nQ2: average burden 4.2 / 5 (7 of 9 said 4 or 5).\nQ3: costs justify it 2.3, passengers should not pay for fuel duty cut 3.7.\nQ5: same transport 3, walk or cycle 3, car 2, other (lift and cycle) 1.\nCaveat: small sample, mostly frequent users (average 6.9 trips a week).' },
 
     { type: 'conclusion', tag: 'CONCLUSION', icon: '✨', presenter: 'Presenter 5',
       title: 'Small Rise,\nBig Debate',
       bullets: [
         { head: 'The Facts',  text: 'Adult fares rise 15% on average from January 2027, the first broad rise since 2018.' },
         { head: 'The Debate', text: 'The NTA points to inflation while critics point to the cost of living and fuel duty.' },
-        { head: 'Our Voices', text: 'Ten interviews: average burden __ / 5 and average maximum fare €__ (to be added).' }
+        { head: 'Our Voices', text: 'Nine interviews: burden 4.2 / 5, average maximum fare €2.23, and 6 of 9 would move away from public transport.' }
       ],
       desc: 'Thirty cent is small on one ride. Added up over a year, it raises a bigger question: who should pay for public transport?',
       quote: 'A few cents per ride,\na big question about\nwho pays.',
@@ -988,7 +990,7 @@ const SLIDES = [
     { type: 'sources', tag: 'REFERENCES', icon: '📚', presenter: 'Presenter 5',
       title: 'Sources',
       items: [
-        { title: 'NTA raises adult public transport fares (chosen article)', meta: 'RTÉ, 3 Sep 2026', url: '(add link)' },
+        { title: '15% increase in adult fares for public transport from January (chosen article)', meta: 'RTÉ, 3 Sep 2026', url: 'rte.ie/news/ireland/2026/0903/1590193-transport-fares' },
         { title: 'Changes announced to public transport fares from 2027', meta: 'National Transport Authority, 3 Sep 2026', url: 'nationaltransport.ie/news/changes-announced-to-public-transport-fares-from-2027…' },
         { title: 'NTA Fares Determination 2026', meta: 'National Transport Authority, Sep 2026', url: 'nationaltransport.ie/publications/nta-fares-determination-2026' },
         { title: 'Irish bus and rail fare hikes of up to 35% are confirmed', meta: 'The Irish Times, 3 Sep 2026', url: 'irishtimes.com/transport/2026/09/03/bus-and-rail-fares-to-increase-15-on-average' },
